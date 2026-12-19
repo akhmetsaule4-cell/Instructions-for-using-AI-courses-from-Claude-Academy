@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Academy — уроки для начинающих</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #08142e;
+    color: #ffffff;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+  }
+  .topbar {
+    padding: 28px 20px 22px;
+    background: #0a1a3a;
+    border-bottom: 1px solid #1e3d73;
+    text-align: center;
+  }
+  .topbar .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    background: #122a56;
+    color: #e8c95a;
+    border: 1px solid #c9a227;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .topbar h1 {
+    font-size: clamp(22px, 4.5vw, 30px);
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .topbar h1 span { color: #e8c95a; }
+  .topbar .sub {
+    font-size: 14px;
+    color: #b8c5e0;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .topbar .sub a { color: #e8c95a; text-decoration: none; border-bottom: 1px dashed #c9a227; }
+
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0a1a3a;
+    border-bottom: 1px solid #1e3d73;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+  .nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 12px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #2a4d8a transparent;
+  }
+  .nav::-webkit-scrollbar { height: 6px; }
+  .nav::-webkit-scrollbar-thumb { background: #2a4d8a; border-radius: 3px; }
+  .nav button {
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    background: #122a56;
+    color: #b8c5e0;
+    border: 1px solid #1e3d73;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+  .nav button:hover {
+    background: #1a3a6e;
+    color: #ffffff;
+    border-color: #2a4d8a;
+  }
+  .nav button.active {
+    background: #c9a227;
+    color: #0a1a3a;
+    border-color: #e8c95a;
+    font-weight: 700;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-content h1 {
+    font-size: clamp(20px, 4vw, 26px);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 22px 24px;
+    background: linear-gradient(135deg, #0f2349 0%, #122a56 100%);
+    border: 1px solid #1e3d73;
+    border-left: 4px solid #e8c95a;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .tab-content h2 {
+    font-size: 17px;
+    color: #e8c95a;
+    font-weight: 700;
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1e3d73;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tab-content h2::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e8c95a;
+    flex-shrink: 0;
+  }
+  .tab-content h3 {
+    font-size: 15px;
+    color: #e8c95a;
+    font-weight: 600;
+    margin: 12px 0 8px;
+  }
+  .tab-content p {
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .tab-content ul, .tab-content ol {
+    margin: 10px 0 14px 22px;
+    color: #ffffff;
+    font-size: 15px;
+  }
+  .tab-content li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+  .tab-content li::marker { color: #e8c95a; }
+  .tab-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    background: #08142e;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .tab-content th, .tab-content td {
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #1e3d73;
+    vertical-align: top;
+  }
+  .tab-content th {
+    background: #14305e;
+    color: #e8c95a;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .tab-content td { color: #ffffff; }
+
+  .tab-content h2 ~ p,
+  .tab-content h2 ~ ul,
+  .tab-content h2 ~ ol,
+  .tab-content h2 ~ table {
+    background: #0f2349;
+    border: 1px solid #1e3d73;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .tab-content h2 ~ ul,
+  .tab-content h2 ~ ol {
+    padding-left: 38px;
+  }
+  .tab-content h2 ~ table {
+    padding: 0;
+    overflow: hidden;
+  }
+  .tab-content h2 ~ h2,
+  .tab-content h2 ~ h3 {
+    margin-top: 20px;
+  }
+  .tab-content .source-list {
+    list-style: none;
+    padding-left: 18px;
+  }
+  .tab-content .source-list li {
+    border-bottom: 1px solid #1e3d73;
+    padding: 6px 0;
+    color: #b8c5e0;
+  }
+  .tab-content .source-list li:last-child { border-bottom: none; }
+
+  .course-intro {
+    background: #0f2349;
+    border: 1px solid #1e3d73;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .course-intro .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #b8c5e0;
+  }
+  .course-intro .meta span {
+    padding: 4px 10px;
+    background: #122a56;
+    border: 1px solid #1e3d73;
+    border-radius: 20px;
+  }
+  .course-intro p {
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .course-intro .learn {
+    background: rgba(201, 162, 39, 0.08);
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    border-left: 3px solid #c9a227;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  .course-intro .learn strong { color: #e8c95a; }
+  .course-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 11px 22px;
+    background: #c9a227;
+    color: #0a1a3a;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.15s;
+  }
+  .course-link:hover { background: #e8c95a; }
+  .course-link::after { content: ' →'; }
+
+  .footer {
+    text-align: center;
+    padding: 22px 20px;
+    color: #6b7fa8;
+    font-size: 13px;
+    border-top: 1px solid #1e3d73;
+    background: #0a1a3a;
+  }
+  .footer a { color: #e8c95a; text-decoration: none; }
+
+  /* Floating WhatsApp button */
+  .wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 0 3px rgba(37,211,102,0.25);
+    text-decoration: none;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .wa-float:hover {
+    transform: scale(1.08);
+    background: #1ebe5b;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 0 4px rgba(37,211,102,0.35);
+  }
+  .wa-float:active { transform: scale(0.97); }
+  .wa-float svg {
+    width: 32px;
+    height: 32px;
+    fill: #ffffff;
+    display: block;
+  }
+  .wa-float .wa-tip {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #0f2349;
+    color: #ffffff;
+    border: 1px solid #c9a227;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  .wa-float:hover .wa-tip { opacity: 1; }
+  @media (max-width: 600px) {
+    .wa-float { width: 52px; height: 52px; bottom: 16px; right: 16px; }
+    .wa-float svg { width: 28px; height: 28px; }
+    .wa-float .wa-tip { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .topbar { padding: 22px 16px 16px; }
+    .container { padding: 18px 14px 48px; }
+    .tab-content h1 { padding: 18px 18px; font-size: 18px; }
+    .tab-content h2 { font-size: 15px; }
+    .tab-content p, .tab-content ul, .tab-content ol { font-size: 14px; }
+    .tab-content th, .tab-content td { padding: 8px 8px; font-size: 13px; }
+    .nav button { padding: 8px 12px; font-size: 12px; }
+    .course-intro { padding: 18px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="badge">Claude Academy</div>
+  <h1>Бесплатные уроки <span>для начинающих</span></h1>
+  <div class="sub">Конспекты пройденных курсов и ссылки на остальные курсы платформы <a href="https://academy.claude.com" target="_blank">academy.claude.com</a> — всё под рукой.</div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav" id="nav">
+    <button class="active" data-tab="tab1" data-course="ИИ-грамотность для малого бизнеса (основы и 4D)">Малый бизнес: Основы ИИ и 4D</button>
+    <button data-tab="tab2" data-course="ИИ-грамотность для малого бизнеса (что умеет ИИ)">Малый бизнес: Что умеет ИИ</button>
+    <button data-tab="tab3" data-course="ИИ-грамотность для малого бизнеса (циклы работы)">Малый бизнес: Циклы работы</button>
+    <button data-tab="tab4" data-course="ИИ-грамотность для малого бизнеса (ответственность и итоги)">Малый бизнес: Ответственность и итоги</button>
+    <button data-tab="tab5" data-course="Claude Code 101 (старт и установка)">Claude Code: Старт и установка</button>
+    <button data-tab="tab6" data-course="Claude Code 101 (рабочий процесс)">Claude Code: Рабочий процесс</button>
+    <button data-tab="tab7" data-course="Claude Code 101 (настройка и MCP)">Claude Code: Настройка и MCP</button>
+    <button data-tab="tab8" data-course="Введение в MCP (основы протокола)">MCP: Основы протокола</button>
+    <button data-tab="tab9" data-course="Введение в MCP (сервер и клиент)">MCP: Сервер и клиент</button>
+    <button data-tab="tab10" data-course="Claude 101">Claude 101: Первый диалог и Projects</button>
+    <button data-tab="tab11" data-course="AI Fluency: Framework & Foundations">AI Fluency: Фреймворк 4D</button>
+    <button data-tab="tab12" data-course="AI Capabilities and Limitations">AI Capabilities: Что умеют модели</button>
+    <button data-tab="tab13" data-course="Introduction to Claude Cowork">Claude Cowork: Задачи на компьютере</button>
+    <button data-tab="tab14" data-course="Claude Platform 101">Claude Platform 101: API и MCP</button>
+  </nav>
+</div>
+
+<main class="container">
+
+<div id="tab1" class="tab-content active">
+<h1>Конспект курса «ИИ-грамотность для малого бизнеса» для начинающих</h1>
+
+<h2>О курсе</h2>
+<p>AI Fluency for Small Businesses — Claude Academy бесплатный курс для владельцев малого бизнеса и сотрудников. Он учит применять модель «4D» (Delegation, Description, Discernment, Diligence) к обычным задачам небольшой компании: выбирать, что стоит поручить ИИ, писать понятные запросы, проверять результат и работать с данными ответственно. В каталоге Academy указано 9 уроков и итоговый тест, в сообщениях партнёров курса говорится о 8 уроках (поэтому точное число может отличаться: Claude Academy, PayPal). Рекомендация авторов: сначала пройти AI Fluency: Framework & Foundations, потому что здесь основы 4D охвачены лишь кратко. Для практики нужен Claude.ai (любой ИИ чат; в примерах используется страница курса).</p>
+<p>Как пользоваться конспектом: он составлен по названиям уроков и открытым описаниям. Видео и задания я не просматривал, поэтому разъяснения даны своими словами. Названия уроков оставлены на английском, как в курсе.</p>
+
+<h2>Урок: Introduction и AI Fluency for small businesses</h2>
+<p>Вводный урок объясняет, зачем малому бизнесу ИИ. У небольшой компании мало времени и людей, а рутины много. ИИ помогает снять часть рутины, но только если подходить к нему осознанно, а не потому что «все так делают».</p>
+<ul>
+<li>Практика: выпишите три рутинных дела вашего бизнеса, на которые уходит больше всего времени.</li>
+</ul>
+
+<h2>Урок: The 4D Framework</h2>
+<p>Четыре навыка для любой задачи:</p>
+<table>
+<tr><th>Навык</th><th>Вопрос для малого бизнеса</th></tr>
+<tr><td>Делегирование</td><td>Какие дела можно поручить ИИ, а какие только мне?</td></tr>
+<tr><td>Описание</td><td>Как объяснить ИИ задачу, чтобы он понял мою компанию?</td></tr>
+<tr><td>Различение</td><td>Хорош ли результат и верен ли он?</td></tr>
+<tr><td>Усердие</td><td>Безопасно ли это для клиентов, данных и репутации?</td></tr>
+</table>
+<ul>
+<li>Практика: возьмите одно рутинное дело и ответьте на четыре вопроса письменно.</li>
+</ul>
+</div>
+
+<div id="tab2" class="tab-content">
+<h2>Урок: How AI works</h2>
+<p>Языковая модель подбирает наиболее правдоподобное продолжение текста, а не ищет готовый факт. Поэтому ответ звучит уверенно, даже если неверен. Понимание этого помогает правильно ей доверять.</p>
+
+<h2>Урок: AI capabilities and limitations</h2>
+<p>ИИ хорош для черновиков писем и объявлений, ответов клиентам, резюме документов и идей, разбора отзывов. Слабые места: выдуманные факты, расчёты без проверки, незнание ваших внутренних договорённостей, пока вы их не описали.</p>
+<ul>
+<li>Практика: составьте два списка: что можно поручить ИИ без проверки, а что нужно проверять всегда (цены, цифры, юридические формулировки).</li>
+</ul>
+
+<h2>Урок: Explore!</h2>
+<p>Практический урок: попробуйте ИИ на реальных задачах вашего бизнеса. Лучший способ понять границы ИИ — поработать с ним на своих делах и посмотреть, где он помогает, а где ошибается.</p>
+<ul>
+<li>Пример: «Напиши ответ клиенту, который недоволен задержкой заказа. Мы извиняемся, предлагаем скидку 10%, тон тёплый, 4 предложения».</li>
+<li>Практика: решите одну реальную задачу и оцените результат по пятибалльной шкале.</li>
+</ul>
+</div>
+
+<div id="tab3" class="tab-content">
+<h2>Урок: The Description-Discernment loop</h2>
+<p>Описание и различение образуют цикл: вы описываете задачу, оцениваете ответ, уточняете, повторяете. За один заход редко получается хорошо, и это нормально.</p>
+<ol>
+<li>Опишите задачу и контекст бизнеса.</li>
+<li>Получите ответ.</li>
+<li>Оцените: верно, уместно, в нужном тоне?</li>
+<li>Уточните и повторите.</li>
+</ol>
+
+<h2>Урок: Refining with AI</h2>
+<p>Здесь показано, как улучшать результат вместе с ИИ: просить сократить, изменить тон, добавить факты, предложить альтернативы. Полезный приём — попросить ИИ самому указать слабые места своего ответа.</p>
+<ul>
+<li>Пример: «Покажи три слабых места в этом тексте и предложи, как их исправить».</li>
+</ul>
+
+<h2>Урок: The Delegation-Diligence loop</h2>
+<p>Второй цикл, стратегический: решаете, что поручить ИИ (делегирование), и следите за последствиями (усердие). Если ИИ допустил ошибку или результат вас не устроил, пересматриваете, какие задачи вы ему отдаёте. Это постоянная настройка того, где ИИ полезен, а где рискован.</p>
+</div>
+
+<div id="tab4" class="tab-content">
+<h2>Урок: Human in the loop</h2>
+<p>«Человек в цепочке» означает, что важные решения и финальная проверка остаются за человеком. Особенно это касается денег, договоров, данных клиентов и всего, что уходит наружу от имени компании.</p>
+<ul>
+<li>Практика: перед отправкой любого текста от ИИ клиенту прочитайте его целиком и сверьте цифры, имена и условия.</li>
+</ul>
+
+<h2>Урок: Transparent AI use</h2>
+<p>Прозрачность означает честно говорить, где вы используете ИИ: сотрудникам, партнёрам и, где это уместно, клиентам. Хорошая практика — короткое заявление об использовании ИИ и внутренние правила, какие данные в ИИ вводить нельзя.</p>
+<ul>
+<li>Пример внутреннего правила: «Не вводим в ИИ паспортные данные, банковские реквизиты и персональные данные клиентов».</li>
+<li>Практика: напишите три внутренних правила использования ИИ в вашей компании.</li>
+</ul>
+
+<h2>Урок: Tying it all together и Closure and looking forward</h2>
+<p>Итоговые уроки объединяют всё в схему: найти задачу, описать, проверить, решить, что делегировать дальше, и честно рассказать об использовании. Курс завершается итоговым тестом (страница курса).</p>
+
+<h2>Дополнительно: Claude for Small Business</h2>
+<p>Вместе с курсом Anthropic выпустила плагин Claude for Small Business: он подключает Claude к инструментам, которыми пользуются небольшие компании, и перед отправкой, публикацией или оплатой просит вашего подтверждения (Anthropic). Список поддерживаемых сервисов ориентирован на американский рынок, поэтому в Казахстане часть из них может быть недоступна или бесполезна.</p>
+
+<h2>План практики на неделю</h2>
+<table>
+<tr><th>День</th><th>Задание</th></tr>
+<tr><td>1</td><td>Выпишите три рутинных дела бизнеса и оцените, какие можно поручить ИИ</td></tr>
+<tr><td>2</td><td>Решите одну реальную задачу и оцените результат</td></tr>
+<tr><td>3</td><td>Перепишите запрос так, чтобы в нём были контекст бизнеса, задача и формат</td></tr>
+<tr><td>4</td><td>Проведите три круга цикла «описать, оценить, уточнить»</td></tr>
+<tr><td>5</td><td>Составьте списки: что проверяем всегда и что можно без проверки</td></tr>
+<tr><td>6</td><td>Напишите три внутренних правила использования ИИ</td></tr>
+<tr><td>7</td><td>Пройдите итоговый тест курса</td></tr>
+</table>
+
+<h2>Источники</h2>
+<ul class="source-list">
+<li>Claude Academy: каталог курсов</li>
+<li>AI Fluency for Small Businesses: программа курса</li>
+<li>AI Fluency for Small Businesses: рекомендуемые условия</li>
+<li>PayPal и Anthropic: курс для малого бизнеса</li>
+<li>Anthropic: Claude for Small Business</li>
+</ul>
+</div>
+
+<div id="tab5" class="tab-content">
+<h1>Конспект курса Claude Code 101 для начинающих</h1>
+
+<h2>О курсе</h2>
+<p>Claude Code 101 — Claude Academy бесплатный курс об инструменте Claude Code: ИИ-помощнике для программистов, который работает в терминале, редакторе кода или в вебе и сам читает проект, пишет и правит код. В каталоге курс указан как 12 уроков и итоговый тест, примерно 1,5 часа (Claude Academy).</p>
+<p>Для кого курс: для начинающих разработчиков и опытных инженеров, которые ещё не пробовали ИИ-агентов для кода. Нужны базовое знакомство с редактором кода и командной строкой и аккаунт Claude (Pro, Max, Enterprise) либо ключ API (страница курса).</p>
+<p>Если вы не программируете, этот курс вам вряд ли понадобится.</p>
+<p>Как пользоваться конспектом: он составлен по названиям уроков и целям курса. Видео и задания я не просматривал, поэтому разъяснения даны своими словами. Названия команд оставлены как в курсе.</p>
+
+<h2>Урок: What is Claude Code?</h2>
+<p>Claude Code — это ИИ-агент для программирования. Обычный чат с ИИ отвечает текстом, а агент сам действует: открывает файлы, ищет по проекту, запускает команды, вносит правки. Вы ставите задачу, он выполняет, вы проверяете.</p>
+<ul>
+<li>Пример: «Найди, где в проекте считается скидка, и исправь ошибку округления».</li>
+</ul>
+
+<h2>Урок: How Claude Code works</h2>
+<p>Работа строится на агентном цикле: Claude «собирает информацию», действует, смотрит результат и повторяет. В нём участвуют четыре части:</p>
+<ol>
+<li>Контекстное окно: всё, что Claude «сейчас видит и помнит».</li>
+<li>Инструменты: чтение файлов, поиск, запуск команд.</li>
+<li>Разрешения: что можно делать само, а что только с вашего согласия.</li>
+<li>Цикл: действие, проверка, следующее действие.</li>
+</ol>
+
+<h2>Урок: Installing Claude Code</h2>
+<p>Установить Claude Code можно в терминале, в VS Code, в JetBrains, в приложении Claude для компьютера или использовать его в вебе. Выберите ту среду, в которой вы уже работаете.</p>
+<ul>
+<li>Практика: установите Claude Code в привычной среде и войдите в аккаунт.</li>
+</ul>
+</div>
+
+<div id="tab6" class="tab-content">
+<h2>Урок: Your first prompt</h2>
+<p>Первый запрос лучше делать безопасным: попросите объяснить проект или найти место в коде, но не менять ничего. Claude предложит план и спросит разрешение на действия.</p>
+<ul>
+<li>Пример: «Объясни структуру этого проекта и где точка входа».</li>
+<li>Практика: задайте такой запрос на небольшом учебном проекте.</li>
+</ul>
+
+<h2>Урок: Daily workflows</h2>
+<p>Здесь показаны режимы разрешений и приёмы запросов:</p>
+<ul>
+<li>Режим подтверждения: Claude спрашивает перед каждым изменением.</li>
+<li>Автоприём правок (auto-accept): Claude вносит изменения сам, вы проверяете итог.</li>
+<li>Режим плана (Plan Mode): Claude только исследует и предлагает план, ничего не меняя.</li>
+</ul>
+<p>Для начинающих разумно использовать подтверждение или режим плана.</p>
+
+<h2>Урок: The explore → plan → code → commit workflow</h2>
+<p>Рабочий порядок для любой задачи:</p>
+<ol>
+<li>Explore (изучить): пусть Claude прочитает нужные части проекта.</li>
+<li>Plan (спланировать): попросите план действий и проверьте его.</li>
+<li>Code (написать): разрешите внести изменения по плану.</li>
+<li>Commit (зафиксировать): проверьте результат и сохраните изменения в системе контроля версий.</li>
+</ol>
+<p>Порядок защищает от ситуации, когда Claude быстро делает не то. Исправить план дешевле, чем исправлять код.</p>
+<ul>
+<li>Практика: пройдите все четыре шага на одной небольшой задаче.</li>
+</ul>
+
+<h2>Урок: Context management</h2>
+<p>Контекстное окно ограничено, а в длинной сессии оно заполняется. Для управления есть команды:</p>
+<ul>
+<li>/compact: сжать историю, сохранив главное.</li>
+<li>/clear: начать с чистого листа.</li>
+<li>/context: посмотреть, насколько заполнено окно.</li>
+<li>Практика: после длинной сессии вызовите /context и посмотрите, что занимает место.</li>
+</ul>
+</div>
+
+<div id="tab7" class="tab-content">
+<h2>Урок: Code review</h2>
+<p>Claude может проверять код: искать ошибки, предлагать улучшения, объяснять чужие изменения. Выводы нужно проверять самому: Claude может ошибаться или предлагать лишнее.</p>
+
+<h2>Урок: Customizing Claude Code и The CLAUDE.md file</h2>
+<p>Файл CLAUDE.md лежит в проекте и содержит постоянные инструкции: как запускать тесты, какой стиль кода, какие правила в проекте. Claude читает его в начале работы, поэтому не нужно каждый раз объяснять одно и то же. Это память проекта.</p>
+<ul>
+<li>Пример строки: «Тесты запускаются командой npm test; код пишем на TypeScript».</li>
+<li>Практика: создайте CLAUDE.md из 5–7 строк для своего проекта.</li>
+</ul>
+
+<h2>Урок: Subagents</h2>
+<p>Субагент — это отдельный помощник со своей задачей и своим контекстом. Основной разговор остаётся чистым: субагент занимается, например, поиском по проекту, а в главный чат возвращает только итог.</p>
+
+<h2>Урок: Skills</h2>
+<p>Навык — сохранённая инструкция для повторяющегося дела, например как оформлять сообщения коммитов или как проводить ревью. Claude подключает навык, когда задача подходит.</p>
+
+<h2>Урок: MCP</h2>
+<p>MCP (Model Context Protocol) — способ подключить Claude Code к внешним сервисам и данным: к трекеру задач, базе данных, документации. Так Claude получает данные из ваших рабочих систем, а не гадает.</p>
+
+<h2>Урок: Hooks</h2>
+<p>Хуки — это правила, которые срабатывают автоматически в нужный момент: например, форматировать код после каждой правки, заблокировать опасную команду или прислать уведомление. В отличие от просьб к Claude, хуки выполняются всегда и предсказуемо.</p>
+
+<h2>Урок: Course quiz</h2>
+<p>Курс завершается итоговым тестом (страница курса).</p>
+
+<h2>План практики на неделю</h2>
+<table>
+<tr><th>День</th><th>Задание</th></tr>
+<tr><td>1</td><td>Установите Claude Code в привычной среде и войдите в аккаунт</td></tr>
+<tr><td>2</td><td>Сделайте первый запрос: попросите объяснить учебный проект</td></tr>
+<tr><td>3</td><td>Пройдите цикл «изучить, спланировать, написать, зафиксировать» на небольшой задаче</td></tr>
+<tr><td>4</td><td>Потренируйтесь с /context, /compact и /clear в длинной сессии</td></tr>
+<tr><td>5</td><td>Создайте файл CLAUDE.md для проекта</td></tr>
+<tr><td>6</td><td>Попробуйте субагента или навык для одной повторяющейся задачи</td></tr>
+<tr><td>7</td><td>Пройдите итоговый тест курса</td></tr>
+</table>
+
+<h2>Источники</h2>
+<ul class="source-list">
+<li>Claude Academy: каталог курсов</li>
+<li>Claude Code 101: цели и требования курса</li>
+<li>Claude Code 101: программа курса</li>
+<li>Claude Code 101 на Coursera</li>
+</ul>
+</div>
+
+<div id="tab8" class="tab-content">
+<h1>Конспект курса «Введение в Model Context Protocol» для начинающих</h1>
+
+<h2>О курсе</h2>
+<p>Introduction to Model Context Protocol (MCP) — Claude Academy бесплатный курс для разработчиков: как создавать серверы и клиентов MCP на Python. В каталоге указано 10 уроков, итоговый тест, примерно 1 час и значок о прохождении (Stanford AI Catalyst).</p>
+<p>Важно: это технический курс. Нужны рабочее знание Python, понимание JSON и HTTP, запросов и async/await (а также представление об (страница курса). Если вы не программируете, достаточно понять идею MCP из этого конспекта: подробности проходить вам не нужно.</p>
+<p>Как пользоваться конспектом: он составлен по названиям уроков и целям обучения. Видео и задания я не просматривал, поэтому разъяснения даны своими словами. Технические термины оставлены как в курсе.</p>
+
+<h2>Идея MCP простыми словами</h2>
+<p>MCP (Model Context Protocol) — «общий разъём» для подключения Claude к внешним сервисам и данным: к документам, базам, трекерам задач. Раньше для каждого сервиса приходилось писать отдельную интеграцию. С MCP сервис один раз описывается как MCP-сервер, и любой MCP-клиент (например, Claude) может им пользоваться без лишнего кода интеграции (страница курса).</p>
+<p>Если сравнить с обычной жизнью: MCP похож на стандартную розетку. Не нужно делать отдельную вилку для каждого прибора.</p>
+
+<h2>Три «примитива» MCP</h2>
+<p>Всё, что умеет MCP-сервер, делится на три вида. Различие в том, кто этим управляет:</p>
+<table>
+<tr><th>Примитив</th><th>Что это</th><th>Кто управляет</th></tr>
+<tr><td>Tools (инструменты)</td><td>Действия, которые модель может вызвать: найти, прочитать, изменить</td><td>Модель</td></tr>
+<tr><td>Resources (ресурсы)</td><td>Данные только для чтения: файлы, справочники</td><td>Приложение</td></tr>
+<tr><td>Prompts (подсказки)</td><td>Готовые качественные инструкции для типовых задач</td><td>Пользователь</td></tr>
+</table>
+<p>Эта классификация из цели курса: понимать, когда какой примитив использовать (урок).</p>
+
+<h2>Уроки курса: Welcome to the course и Introducing MCP</h2>
+<p>Урок: Знакомство с курсом и с идеей, что такое MCP, зачем он нужен и как строится архитектура. Здесь же объясняется, что описание и выполнение MCP-инструментов переходит от вашего сервера к специализированным серверам (описание курса).</p>
+
+<h2>Урок: MCP clients</h2>
+<p>Клиент — это программа, которая подключается к серверу и передаёт Claude его возможности. В уроке разбирается полный путь запроса: пользователь пишет запрос, клиент обращается к серверу и внешнему сервису, результат возвращается к Claude. Связь не привязана к одному способу передачи данных (протокол транспортно-независим).</p>
+
+<h2>Урок: Hands-on with MCP servers, Project setup</h2>
+<p>Практическая часть: подготовка проекта, на котором строится учебный пример управления документами.</p>
+</div>
+
+<div id="tab9" class="tab-content">
+<h2>Урок: Defining tools with MCP</h2>
+<p>Как описать инструмент на Python. С помощью Python SDK инструмент задаётся специальным оформлением (декоратором), а не ручным написанием схем JSON. В примере это чтение и редактирование документов, где описания полей и типы помогают Claude понять, как инструмент использовать.</p>
+
+<h2>Урок: The server inspector</h2>
+<p>Встроенный инспектор сервера позволяет проверять и отлаживать сервер в браузере без подключения к Claude. Удобно, чтобы убедиться, что инструмент работает.</p>
+
+<h2>Урок: Connecting with MCP clients и Implementing a client</h2>
+<p>Как подключить сервер к клиенту и как написать простого клиента самому.</p>
+
+<h2>Урок: Defining resources и Accessing resources</h2>
+<p>Ресурсы бывают прямыми (с фиксированным адресом) и шаблонными (с параметрами). Клиент читает их, учитывая тип данных (MIME), например JSON или текст.</p>
+
+<h2>Урок: Defining prompts и Prompts in the client</h2>
+<p>Подсказки — заранее подготовленные качественные инструкции для типовых дел, например форматирования документа. Пользователь выбирает подсказку, а Claude выполняет её.</p>
+
+<h2>Урок: Assessment and wrap up</h2>
+<p>Итоговая оценка (Final assessment on MCP) и повторение (MCP review).</p>
+
+<h2>Зачем это не программисту</h2>
+<p>Даже если вы не пишете серверы, знать идею MCP полезно, когда вы подключаете Claude к Google Диску, Slack или другим сервисам через «коннекторы»: чаще всего это и есть MCP. Вы выдаёте только нужные доступы, а результат работы с данными проверяете сами.</p>
+
+<h2>План практики на неделю</h2>
+<p>Для читателя без навыков программирования:</p>
+<table>
+<tr><th>День</th><th>Задание</th></tr>
+<tr><td>1</td><td>Запишите, к каким вашим сервисам хотелось бы подключить Claude</td></tr>
+<tr><td>2</td><td>Подключите один сервис через коннектор и задайте вопрос по вашим данным</td></tr>
+<tr><td>3</td><td>Проверьте, какие права вы выдали, и отключите лишние</td></tr>
+<tr><td>4</td><td>Различите на примерах, что здесь инструмент, что ресурс, что готовая подсказка</td></tr>
+</table>
+<p>Для разработчиков:</p>
+<table>
+<tr><th>День</th><th>Задание</th></tr>
+<tr><td>1</td><td>Установите Python SDK для MCP и создайте проект</td></tr>
+<tr><td>2</td><td>Опишите один инструмент и проверьте его в инспекторе</td></tr>
+<tr><td>3</td><td>Добавьте ресурс и подсказку</td></tr>
+<tr><td>4</td><td>Напишите простого клиента и пройдите итоговый тест</td></tr>
+</table>
+
+<h2>Источники</h2>
+<ul class="source-list">
+<li>Claude Academy: каталог курсов</li>
+<li>Introduction to MCP: цели и требования курса</li>
+<li>Introduction to MCP: описание и программа</li>
+<li>Introduction to MCP: программа уроков</li>
+<li>Stanford AI Catalyst: описание курса</li>
+</ul>
+</div>
+
+<div id="tab10" class="tab-content">
+<h1>Claude 101</h1>
+<div class="course-intro">
+  <div class="meta"><span>13 уроков</span><span>~2.5 часа</span><span>Бесплатно</span></div>
+  <p>От первого диалога до ежедневной работы с Claude: как писать промпты, работать с Projects, Artifacts и Skills, подключать инструменты.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> вести первый диалог с Claude, формулировать промпты, организовывать работу в Projects, использовать Artifacts и Skills, подключать инструменты и коннекторы.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/claude-101" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab11" class="tab-content">
+<h1>AI Fluency: Framework & Foundations</h1>
+<div class="course-intro">
+  <div class="meta"><span>Базовый курс</span><span>Бесплатно</span></div>
+  <p>Основы эффективной и безопасной работы с ИИ: модель «4D» — Delegation, Description, Discernment, Diligence.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> решать, что поручать ИИ, а что нет; писать понятные запросы; проверять результат; работать с данными ответственно.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab12" class="tab-content">
+<h1>AI Capabilities and Limitations</h1>
+<div class="course-intro">
+  <div class="meta"><span>Бесплатно</span></div>
+  <p>Что модели умеют и чего нет: next-token prediction, knowledge, working memory, steerability, галлюцинации, контекстное окно.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> понимать, как работает языковая модель, почему она может уверенно ошибаться, что такое контекстное окно и какие задачи ей не по силам.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab13" class="tab-content">
+<h1>Introduction to Claude Cowork</h1>
+<div class="course-intro">
+  <div class="meta"><span>14 уроков</span><span>~2.5 часа</span><span>Бесплатно</span></div>
+  <p>Как поручать Claude многошаговые задачи на компьютере: рабочая папка, коннекторы, разрешения, Skills и плагины.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> ставить Claude многошаговые задачи на компьютере, настраивать рабочую папку и коннекторы, управлять разрешениями, использовать Skills и плагины.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/introduction-to-claude-cowork" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab14" class="tab-content">
+<h1>Claude Platform 101</h1>
+<div class="course-intro">
+  <div class="meta"><span>13 уроков</span><span>~1.5 часа</span><span>Для разработчиков</span></div>
+  <p>API-запросы, выбор модели, агентный цикл, tool use, Skills, MCP-серверы, управление контекстом.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> делать запросы к API, выбирать модель под задачу, строить агентный цикл, подключать инструменты и MCP-серверы, управлять контекстом.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/claude-platform-101" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+</main>
+
+<footer class="footer">
+  Claude Academy · бесплатные уроки для начинающих · <a href="https://academy.claude.com" target="_blank">academy.claude.com</a>
+</footer>
+
+<a id="waFloat" class="wa-float" href="https://wa.me/77777717707" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
+  <span class="wa-tip">Консультация в WhatsApp</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  const navButtons = document.querySelectorAll('#nav button');
+  const contents = document.querySelectorAll('.tab-content');
+  const waFloat = document.getElementById('waFloat');
+
+  function updateWhatsApp(courseName) {
+    const text = 'Здравствуйте! Хочу получить консультацию по курсу: ' + courseName;
+    waFloat.href = 'https://wa.me/77777717707?text=' + encodeURIComponent(text);
+  }
+
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      navButtons.forEach(b => b.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      updateWhatsApp(btn.dataset.course);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  updateWhatsApp(navButtons[0].dataset.course);
+</script>
+
+</body>
+</html>
