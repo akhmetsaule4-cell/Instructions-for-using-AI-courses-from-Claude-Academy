@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Claude Academy — уроки для начинающих</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7843N8H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -48,27 +54,33 @@
   }
   .topbar .sub a { color: #e8c95a; text-decoration: none; border-bottom: 1px dashed #c9a227; }
 
-  .nav-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 50;
+  .path-wrap {
     background: #0a1a3a;
     border-bottom: 1px solid #1e3d73;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    padding: 18px 16px 22px;
   }
+  .path-title {
+    max-width: 860px;
+    margin: 0 auto 14px;
+    font-size: 12px;
+    color: #e8c95a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .path-title span { color: #b8c5e0; font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 6px; font-size: 13px; }
   .nav {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 6px;
-    overflow-x: auto;
-    padding: 12px 16px;
-    scrollbar-width: thin;
-    scrollbar-color: #2a4d8a transparent;
+    max-width: 860px;
+    margin: 0 auto;
   }
-  .nav::-webkit-scrollbar { height: 6px; }
-  .nav::-webkit-scrollbar-thumb { background: #2a4d8a; border-radius: 3px; }
   .nav button {
-    flex: 0 0 auto;
-    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
     background: #122a56;
     color: #b8c5e0;
     border: 1px solid #1e3d73;
@@ -76,9 +88,9 @@
     cursor: pointer;
     font-size: 13px;
     font-weight: 500;
-    white-space: nowrap;
-    transition: all 0.2s ease;
     text-align: left;
+    transition: all 0.2s ease;
+    width: 100%;
   }
   .nav button:hover {
     background: #1a3a6e;
@@ -91,6 +103,30 @@
     border-color: #e8c95a;
     font-weight: 700;
   }
+  .nav .step-num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a1a3a;
+    border: 1px solid #1e3d73;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 12px;
+    color: #e8c95a;
+  }
+  .nav button:hover .step-num {
+    background: #0f2349;
+    border-color: #2a4d8a;
+  }
+  .nav button.active .step-num {
+    background: #0a1a3a;
+    color: #e8c95a;
+    border-color: #0a1a3a;
+  }
+  .nav .step-name { flex: 1 1 auto; line-height: 1.3; }
 
   .container {
     max-width: 860px;
@@ -275,7 +311,6 @@
   }
   .footer a { color: #e8c95a; text-decoration: none; }
 
-  /* Floating WhatsApp button */
   .wa-float {
     position: fixed;
     bottom: 20px;
@@ -321,54 +356,122 @@
     transition: opacity 0.15s ease;
   }
   .wa-float:hover .wa-tip { opacity: 1; }
+
+  @media (max-width: 700px) {
+    .nav { grid-template-columns: 1fr; }
+  }
   @media (max-width: 600px) {
     .wa-float { width: 52px; height: 52px; bottom: 16px; right: 16px; }
     .wa-float svg { width: 28px; height: 28px; }
     .wa-float .wa-tip { display: none; }
-  }
-
-  @media (max-width: 600px) {
     .topbar { padding: 22px 16px 16px; }
     .container { padding: 18px 14px 48px; }
     .tab-content h1 { padding: 18px 18px; font-size: 18px; }
     .tab-content h2 { font-size: 15px; }
     .tab-content p, .tab-content ul, .tab-content ol { font-size: 14px; }
     .tab-content th, .tab-content td { padding: 8px 8px; font-size: 13px; }
-    .nav button { padding: 8px 12px; font-size: 12px; }
     .course-intro { padding: 18px 18px; }
+    .path-wrap { padding: 14px 12px 18px; }
   }
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7843N8H"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="topbar">
   <div class="badge">Claude Academy</div>
   <h1>Бесплатные уроки <span>для начинающих</span></h1>
-  <div class="sub">Конспекты пройденных курсов и ссылки на остальные курсы платформы <a href="https://academy.claude.com" target="_blank">academy.claude.com</a> — всё под рукой.</div>
+  <div class="sub">Конспекты пройденных курсов и ссылки на остальные курсы платформы <a href="https://academy.claude.com" target="_blank">academy.claude.com</a>. Проходите по порядку — от «что такое ИИ» до продвинутых инструментов.</div>
 </header>
 
-<div class="nav-wrap">
+<div class="path-wrap">
+  <div class="path-title">Путь обучения <span>· 14 шагов · от нуля до уверенной работы с ИИ</span></div>
   <nav class="nav" id="nav">
-    <button class="active" data-tab="tab1" data-course="ИИ-грамотность для малого бизнеса (основы и 4D)">Малый бизнес: Основы ИИ и 4D</button>
-    <button data-tab="tab2" data-course="ИИ-грамотность для малого бизнеса (что умеет ИИ)">Малый бизнес: Что умеет ИИ</button>
-    <button data-tab="tab3" data-course="ИИ-грамотность для малого бизнеса (циклы работы)">Малый бизнес: Циклы работы</button>
-    <button data-tab="tab4" data-course="ИИ-грамотность для малого бизнеса (ответственность и итоги)">Малый бизнес: Ответственность и итоги</button>
-    <button data-tab="tab5" data-course="Claude Code 101 (старт и установка)">Claude Code: Старт и установка</button>
-    <button data-tab="tab6" data-course="Claude Code 101 (рабочий процесс)">Claude Code: Рабочий процесс</button>
-    <button data-tab="tab7" data-course="Claude Code 101 (настройка и MCP)">Claude Code: Настройка и MCP</button>
-    <button data-tab="tab8" data-course="Введение в MCP (основы протокола)">MCP: Основы протокола</button>
-    <button data-tab="tab9" data-course="Введение в MCP (сервер и клиент)">MCP: Сервер и клиент</button>
-    <button data-tab="tab10" data-course="Claude 101">Claude 101: Первый диалог и Projects</button>
-    <button data-tab="tab11" data-course="AI Fluency: Framework & Foundations">AI Fluency: Фреймворк 4D</button>
-    <button data-tab="tab12" data-course="AI Capabilities and Limitations">AI Capabilities: Что умеют модели</button>
-    <button data-tab="tab13" data-course="Introduction to Claude Cowork">Claude Cowork: Задачи на компьютере</button>
-    <button data-tab="tab14" data-course="Claude Platform 101">Claude Platform 101: API и MCP</button>
+    <button class="active" data-tab="tab1" data-course="AI Capabilities and Limitations">
+      <span class="step-num">1</span><span class="step-name">Что умеют модели: возможности и ограничения ИИ</span>
+    </button>
+    <button data-tab="tab2" data-course="AI Fluency: Framework & Foundations">
+      <span class="step-num">2</span><span class="step-name">AI Fluency: фреймворк 4D — как работать с ИИ</span>
+    </button>
+    <button data-tab="tab3" data-course="Claude 101">
+      <span class="step-num">3</span><span class="step-name">Claude 101: первый диалог, промпты, Projects</span>
+    </button>
+    <button data-tab="tab4" data-course="AI Fluency for Small Businesses (основы и 4D)">
+      <span class="step-num">4</span><span class="step-name">Малый бизнес: основы ИИ и 4D</span>
+    </button>
+    <button data-tab="tab5" data-course="AI Fluency for Small Businesses (что умеет ИИ)">
+      <span class="step-num">5</span><span class="step-name">Малый бизнес: что умеет ИИ и где ошибается</span>
+    </button>
+    <button data-tab="tab6" data-course="AI Fluency for Small Businesses (циклы работы)">
+      <span class="step-num">6</span><span class="step-name">Малый бизнес: циклы работы с ИИ</span>
+    </button>
+    <button data-tab="tab7" data-course="AI Fluency for Small Businesses (ответственность и итоги)">
+      <span class="step-num">7</span><span class="step-name">Малый бизнес: ответственность и итоги</span>
+    </button>
+    <button data-tab="tab8" data-course="Introduction to Claude Cowork">
+      <span class="step-num">8</span><span class="step-name">Claude Cowork: многошаговые задачи на компьютере</span>
+    </button>
+    <button data-tab="tab9" data-course="Claude Code 101 (старт и установка)">
+      <span class="step-num">9</span><span class="step-name">Claude Code: старт и установка</span>
+    </button>
+    <button data-tab="tab10" data-course="Claude Code 101 (рабочий процесс)">
+      <span class="step-num">10</span><span class="step-name">Claude Code: первый запрос и рабочий процесс</span>
+    </button>
+    <button data-tab="tab11" data-course="Claude Code 101 (настройка и MCP)">
+      <span class="step-num">11</span><span class="step-name">Claude Code: настройка, субагенты, MCP, хуки</span>
+    </button>
+    <button data-tab="tab12" data-course="Claude Platform 101">
+      <span class="step-num">12</span><span class="step-name">Claude Platform 101: API и MCP для разработчиков</span>
+    </button>
+    <button data-tab="tab13" data-course="Introduction to MCP (основы протокола)">
+      <span class="step-num">13</span><span class="step-name">MCP: что такое Model Context Protocol</span>
+    </button>
+    <button data-tab="tab14" data-course="Introduction to MCP (сервер и клиент)">
+      <span class="step-num">14</span><span class="step-name">MCP: сервер, клиент, инструменты и ресурсы</span>
+    </button>
   </nav>
 </div>
 
 <main class="container">
 
 <div id="tab1" class="tab-content active">
+<h1>AI Capabilities and Limitations</h1>
+<div class="course-intro">
+  <div class="meta"><span>Бесплатно</span><span>Шаг 1 — с этого начинаем</span></div>
+  <p>Что модели умеют и чего нет: next-token prediction, knowledge, working memory, steerability, галлюцинации, контекстное окно.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> понимать, как работает языковая модель, почему она может уверенно ошибаться, что такое контекстное окно и какие задачи ей не по силам.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab2" class="tab-content">
+<h1>AI Fluency: Framework & Foundations</h1>
+<div class="course-intro">
+  <div class="meta"><span>Базовый курс</span><span>Бесплатно</span><span>Шаг 2</span></div>
+  <p>Основы эффективной и безопасной работы с ИИ: модель «4D» — Delegation, Description, Discernment, Diligence.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> решать, что поручать ИИ, а что нет; писать понятные запросы; проверять результат; работать с данными ответственно.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab3" class="tab-content">
+<h1>Claude 101</h1>
+<div class="course-intro">
+  <div class="meta"><span>13 уроков</span><span>~2.5 часа</span><span>Бесплатно</span><span>Шаг 3</span></div>
+  <p>От первого диалога до ежедневной работы с Claude: как писать промпты, работать с Projects, Artifacts и Skills, подключать инструменты.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> вести первый диалог с Claude, формулировать промпты, организовывать работу в Projects, использовать Artifacts и Skills, подключать инструменты и коннекторы.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/claude-101" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab4" class="tab-content">
 <h1>Конспект курса «ИИ-грамотность для малого бизнеса» для начинающих</h1>
 
 <h2>О курсе</h2>
@@ -395,7 +498,7 @@
 </ul>
 </div>
 
-<div id="tab2" class="tab-content">
+<div id="tab5" class="tab-content">
 <h2>Урок: How AI works</h2>
 <p>Языковая модель подбирает наиболее правдоподобное продолжение текста, а не ищет готовый факт. Поэтому ответ звучит уверенно, даже если неверен. Понимание этого помогает правильно ей доверять.</p>
 
@@ -413,7 +516,7 @@
 </ul>
 </div>
 
-<div id="tab3" class="tab-content">
+<div id="tab6" class="tab-content">
 <h2>Урок: The Description-Discernment loop</h2>
 <p>Описание и различение образуют цикл: вы описываете задачу, оцениваете ответ, уточняете, повторяете. За один заход редко получается хорошо, и это нормально.</p>
 <ol>
@@ -433,7 +536,7 @@
 <p>Второй цикл, стратегический: решаете, что поручить ИИ (делегирование), и следите за последствиями (усердие). Если ИИ допустил ошибку или результат вас не устроил, пересматриваете, какие задачи вы ему отдаёте. Это постоянная настройка того, где ИИ полезен, а где рискован.</p>
 </div>
 
-<div id="tab4" class="tab-content">
+<div id="tab7" class="tab-content">
 <h2>Урок: Human in the loop</h2>
 <p>«Человек в цепочке» означает, что важные решения и финальная проверка остаются за человеком. Особенно это касается денег, договоров, данных клиентов и всего, что уходит наружу от имени компании.</p>
 <ul>
@@ -475,7 +578,19 @@
 </ul>
 </div>
 
-<div id="tab5" class="tab-content">
+<div id="tab8" class="tab-content">
+<h1>Introduction to Claude Cowork</h1>
+<div class="course-intro">
+  <div class="meta"><span>14 уроков</span><span>~2.5 часа</span><span>Бесплатно</span><span>Шаг 8</span></div>
+  <p>Как поручать Claude многошаговые задачи на компьютере: рабочая папка, коннекторы, разрешения, Skills и плагины.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> ставить Claude многошаговые задачи на компьютере, настраивать рабочую папку и коннекторы, управлять разрешениями, использовать Skills и плагины.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/introduction-to-claude-cowork" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab9" class="tab-content">
 <h1>Конспект курса Claude Code 101 для начинающих</h1>
 
 <h2>О курсе</h2>
@@ -506,7 +621,7 @@
 </ul>
 </div>
 
-<div id="tab6" class="tab-content">
+<div id="tab10" class="tab-content">
 <h2>Урок: Your first prompt</h2>
 <p>Первый запрос лучше делать безопасным: попросите объяснить проект или найти место в коде, но не менять ничего. Claude предложит план и спросит разрешение на действия.</p>
 <ul>
@@ -546,7 +661,7 @@
 </ul>
 </div>
 
-<div id="tab7" class="tab-content">
+<div id="tab11" class="tab-content">
 <h2>Урок: Code review</h2>
 <p>Claude может проверять код: искать ошибки, предлагать улучшения, объяснять чужие изменения. Выводы нужно проверять самому: Claude может ошибаться или предлагать лишнее.</p>
 
@@ -593,7 +708,19 @@
 </ul>
 </div>
 
-<div id="tab8" class="tab-content">
+<div id="tab12" class="tab-content">
+<h1>Claude Platform 101</h1>
+<div class="course-intro">
+  <div class="meta"><span>13 уроков</span><span>~1.5 часа</span><span>Для разработчиков</span><span>Шаг 12</span></div>
+  <p>API-запросы, выбор модели, агентный цикл, tool use, Skills, MCP-серверы, управление контекстом.</p>
+  <div class="learn">
+    <strong>Чему научитесь:</strong> делать запросы к API, выбирать модель под задачу, строить агентный цикл, подключать инструменты и MCP-серверы, управлять контекстом.
+  </div>
+  <a class="course-link" href="https://academy.claude.com/courses/claude-platform-101" target="_blank">Открыть курс</a>
+</div>
+</div>
+
+<div id="tab13" class="tab-content">
 <h1>Конспект курса «Введение в Model Context Protocol» для начинающих</h1>
 
 <h2>О курсе</h2>
@@ -625,7 +752,7 @@
 <p>Практическая часть: подготовка проекта, на котором строится учебный пример управления документами.</p>
 </div>
 
-<div id="tab9" class="tab-content">
+<div id="tab14" class="tab-content">
 <h2>Урок: Defining tools with MCP</h2>
 <p>Как описать инструмент на Python. С помощью Python SDK инструмент задаётся специальным оформлением (декоратором), а не ручным написанием схем JSON. В примере это чтение и редактирование документов, где описания полей и типы помогают Claude понять, как инструмент использовать.</p>
 
@@ -673,66 +800,6 @@
 <li>Introduction to MCP: программа уроков</li>
 <li>Stanford AI Catalyst: описание курса</li>
 </ul>
-</div>
-
-<div id="tab10" class="tab-content">
-<h1>Claude 101</h1>
-<div class="course-intro">
-  <div class="meta"><span>13 уроков</span><span>~2.5 часа</span><span>Бесплатно</span></div>
-  <p>От первого диалога до ежедневной работы с Claude: как писать промпты, работать с Projects, Artifacts и Skills, подключать инструменты.</p>
-  <div class="learn">
-    <strong>Чему научитесь:</strong> вести первый диалог с Claude, формулировать промпты, организовывать работу в Projects, использовать Artifacts и Skills, подключать инструменты и коннекторы.
-  </div>
-  <a class="course-link" href="https://academy.claude.com/courses/claude-101" target="_blank">Открыть курс</a>
-</div>
-</div>
-
-<div id="tab11" class="tab-content">
-<h1>AI Fluency: Framework & Foundations</h1>
-<div class="course-intro">
-  <div class="meta"><span>Базовый курс</span><span>Бесплатно</span></div>
-  <p>Основы эффективной и безопасной работы с ИИ: модель «4D» — Delegation, Description, Discernment, Diligence.</p>
-  <div class="learn">
-    <strong>Чему научитесь:</strong> решать, что поручать ИИ, а что нет; писать понятные запросы; проверять результат; работать с данными ответственно.
-  </div>
-  <a class="course-link" href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank">Открыть курс</a>
-</div>
-</div>
-
-<div id="tab12" class="tab-content">
-<h1>AI Capabilities and Limitations</h1>
-<div class="course-intro">
-  <div class="meta"><span>Бесплатно</span></div>
-  <p>Что модели умеют и чего нет: next-token prediction, knowledge, working memory, steerability, галлюцинации, контекстное окно.</p>
-  <div class="learn">
-    <strong>Чему научитесь:</strong> понимать, как работает языковая модель, почему она может уверенно ошибаться, что такое контекстное окно и какие задачи ей не по силам.
-  </div>
-  <a class="course-link" href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank">Открыть курс</a>
-</div>
-</div>
-
-<div id="tab13" class="tab-content">
-<h1>Introduction to Claude Cowork</h1>
-<div class="course-intro">
-  <div class="meta"><span>14 уроков</span><span>~2.5 часа</span><span>Бесплатно</span></div>
-  <p>Как поручать Claude многошаговые задачи на компьютере: рабочая папка, коннекторы, разрешения, Skills и плагины.</p>
-  <div class="learn">
-    <strong>Чему научитесь:</strong> ставить Claude многошаговые задачи на компьютере, настраивать рабочую папку и коннекторы, управлять разрешениями, использовать Skills и плагины.
-  </div>
-  <a class="course-link" href="https://academy.claude.com/courses/introduction-to-claude-cowork" target="_blank">Открыть курс</a>
-</div>
-</div>
-
-<div id="tab14" class="tab-content">
-<h1>Claude Platform 101</h1>
-<div class="course-intro">
-  <div class="meta"><span>13 уроков</span><span>~1.5 часа</span><span>Для разработчиков</span></div>
-  <p>API-запросы, выбор модели, агентный цикл, tool use, Skills, MCP-серверы, управление контекстом.</p>
-  <div class="learn">
-    <strong>Чему научитесь:</strong> делать запросы к API, выбирать модель под задачу, строить агентный цикл, подключать инструменты и MCP-серверы, управлять контекстом.
-  </div>
-  <a class="course-link" href="https://academy.claude.com/courses/claude-platform-101" target="_blank">Открыть курс</a>
-</div>
 </div>
 
 </main>
